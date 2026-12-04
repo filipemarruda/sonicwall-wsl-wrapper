@@ -1,0 +1,5 @@
+# Shell scripts run inside WSL and must use LF line endings.
+*.sh text eol=lf
+# Windows scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
