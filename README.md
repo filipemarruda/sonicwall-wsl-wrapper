@@ -16,6 +16,13 @@ This approach is particularly beneficial for developers, IT professionals, and a
 
 This project provides scripts to set up and run a SonicWall VPN connection on a Windows machine using Windows Subsystem for Linux (WSL) and PowerShell. It offers a streamlined, performance-friendly alternative to traditional VPN setups that often require specific antivirus software.
 
+## Requirements
+
+- Windows with WSL installed. The WSL distribution must be Debian or Ubuntu based, because `install.sh` uses `apt` and `dpkg`.
+- Administrator rights on Windows (for the `Run-*.bat` files) and root or `sudo` inside WSL (for `install.sh`).
+- Internet access. `install.sh` downloads the SonicWall NetExtender Linux client (10.2.850) from `software.sonicwall.com` and installs the `ppp` package if it is missing.
+- Your VPN account details and a way to get a One-Time Code (OTC) when connecting.
+
 ## Installation
 
 1. Open a Command Prompt or PowerShell window with administrator privileges.
