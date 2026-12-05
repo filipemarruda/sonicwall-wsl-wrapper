@@ -6,13 +6,11 @@ if [ ! -f "$CONFIG_FILE" ]; then
     echo "Configuration file $CONFIG_FILE not found!"
     exit 1
 fi
+# shellcheck source=/dev/null  # user-provided config, not in the repo
 source "$CONFIG_FILE"
 
 # Set MTU for eth0
 ifconfig eth0 mtu 1480
-
-# Use USER_HOME if set, otherwise use ~
-USER_HOME_DIR="${USER_HOME:-~}"
 
 # Rest of your script continues here...
 
