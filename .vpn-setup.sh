@@ -16,8 +16,8 @@ fi
 # shellcheck source=/dev/null  # user-provided config, not in the repo
 source "$CONFIG_FILE"
 
-# Use USER_HOME if set, otherwise use ~
-USER_HOME_DIR="${USER_HOME:-~}"
+# Use USER_HOME if set, otherwise fall back to $HOME
+USER_HOME_DIR="${USER_HOME:-$HOME}"
 
 # Function to validate configuration
 validate_config() {
