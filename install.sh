@@ -42,7 +42,7 @@ echo "Extracting files..."
 tar zxvf "$FILENAME"
 
 # Change to the extracted directory
-cd ./netExtenderClient
+cd ./netExtenderClient || { echo "Could not enter ./netExtenderClient. Did the archive extract correctly?"; exit 1; }
 
 # Run the install script
 echo "Running installation script..."

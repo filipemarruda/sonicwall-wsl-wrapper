@@ -13,6 +13,7 @@ if [ ! -f "$CONFIG_FILE" ]; then
     exit 1
 fi
 
+# shellcheck source=/dev/null  # user-provided config, not in the repo
 source "$CONFIG_FILE"
 
 # Use USER_HOME if set, otherwise use ~
@@ -45,4 +46,4 @@ validate_config
 # Remove .netExtender.log file
 rm -f "$USER_HOME_DIR/.netExtender.log"
 
-netExtender -M 1480 -u "$VPN_USERNAME" -d "$VPN_DOMAIN" -p "$VPN_PASSWORD" $VPN_SERVER 
+netExtender -M 1480 -u "$VPN_USERNAME" -d "$VPN_DOMAIN" -p "$VPN_PASSWORD" "$VPN_SERVER" 
